@@ -1,0 +1,51 @@
+const mongoose = require("mongoose");
+const productSchema = new mongoose.Schema({
+    name:{
+        type:String,
+        required:true,
+        unique:true,
+        trim:true
+    },
+    type:{
+        type:String,
+        required:true,
+        enum:['חדר רחצה','סלון ואווירה','מטבח','שולחן ואירוח'],
+        trim:true
+    },
+    description:{
+        type:String,
+        maxLength:200,
+        trim:true
+    },
+    color:{
+        type:String,
+        required:true,
+        trim:true
+    },
+    countryOfOrigin:{
+        type:String,
+        trim:true
+    },
+    price:{
+        type:Number,
+        required:true,       
+        min:1
+    },
+    picture:{
+        type:String,
+        required:true,       
+    },
+    amount:{
+        type:Number,
+        required:true,
+        default:0,       
+        min:0
+    },
+    active:{
+        type:Boolean,
+        default:true
+    }
+},{
+    timestamps:true
+});
+module.exports = mongoose.model("Product",productSchema);
