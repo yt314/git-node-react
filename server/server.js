@@ -5,7 +5,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const corsOptions = require("./config/corsOptions");
 const DBconnect = require("./config/DBconnection");
-const PORT = process.env.PORT || 1234;
+const PORT = process.env.PORT || 2222;
 const app = express();
 
 DBconnect();
